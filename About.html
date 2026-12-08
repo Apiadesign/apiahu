@@ -49,6 +49,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;700;900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
 
 /* ============================================================
@@ -343,55 +344,82 @@ body:has(.pair:hover) .backdrop-copy{opacity:.35}
 
 
 /* ============================================================
-   OUTRO — the same pair, now as real content at the foot
+   OUTRO — giant CONTACT word, with the red message card laid
+   over the lower part of the letters
    ============================================================ */
-.outro{position:relative;z-index:5;background:var(--bg);overflow-x:clip;
-  padding:16vh 6vw calc(12vh + env(safe-area-inset-bottom,0px)) 6vw}
-.outro-row{display:flex;align-items:center;justify-content:space-between;gap:4vw}
-.outro-mark{white-space:nowrap;flex:none;color:var(--ink);
-  font-size:clamp(44px,8vw,140px);font-weight:500;line-height:.9;letter-spacing:-.045em}
-.outro-copy{width:min(27%,330px);flex:none;color:var(--ink);
-  font-size:clamp(14px,1.4vw,20px);line-height:1.45;font-weight:500}
-.outro-mark,.outro-copy{opacity:0;transform:translateX(var(--from,0));
+.outro{--red:#d50d0b;position:relative;z-index:5;background:#0c0c0c;color:#fff;overflow-x:clip;
+  padding:clamp(56px,10vh,120px) 4vw calc(clamp(56px,10vh,120px) + env(safe-area-inset-bottom,0px))}
+.outro ::selection{background:#fff;color:var(--red)}
+/* on mobile the menu button sits over this black section, so it turns white there */
+body.on-dark:not(.nav-active) .menu-btn>span,
+body.on-dark:not(.nav-active) .menu-btn>span::before,
+body.on-dark:not(.nav-active) .menu-btn>span::after{background-color:#fff}
+.outro-stage{position:relative;max-width:1500px;margin:0 auto}
+
+/* the word is drawn as SVG text stretched to the full width, so it always
+   spans edge to edge at any screen size (viewBox is 1000 x 400) */
+.outro-word{display:block;width:100%;height:auto;overflow:visible}
+.outro-word text{fill:#fff;stroke:#fff;stroke-width:7;stroke-linejoin:miter;
+  font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:457px}
+
+/* the card starts a quarter of the way in and overlaps ~40% of the letter height */
+.outro-card{position:relative;z-index:2;margin:-16.3% 0 0 25.2%;background:var(--red);
+  padding:clamp(24px,3.2vw,52px) clamp(22px,4.4vw,76px) clamp(28px,3.4vw,54px)}
+.outro-eyebrow{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  margin-bottom:clamp(22px,3.6vw,56px)}
+.outro-form{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,5.4vw,92px);
+  row-gap:24px;align-items:stretch}
+.outro-col{display:flex;flex-direction:column;gap:clamp(14px,1.5vw,22px)}
+
+.outro-form input[type=text],.outro-form input[type=email],.outro-form textarea{
+  display:block;width:100%;background:transparent;border:0;border-radius:0;
+  border-bottom:1px solid rgba(255,255,255,.8);color:#fff;font:inherit;font-weight:500;
+  font-size:clamp(17px,1.6vw,22px);line-height:1.3;padding:10px 0 9px;outline:0;
+  transition:border-color .25s,box-shadow .25s}
+.outro-form textarea{resize:none;min-height:clamp(120px,11vw,168px);flex:1 1 auto}
+.outro-form input::placeholder,.outro-form textarea::placeholder{color:#fff;opacity:.95}
+.outro-form input:focus,.outro-form textarea:focus{border-bottom-color:#fff;box-shadow:0 1px 0 #fff}
+.outro-form input:-webkit-autofill{-webkit-text-fill-color:#fff;
+  -webkit-box-shadow:0 0 0 1000px var(--red) inset;caret-color:#fff}
+
+/* a <label> without a for="" attribute, so the custom cursor does not treat it as a link */
+.outro-consent{display:flex;align-items:flex-start;gap:clamp(14px,2vw,30px);margin-top:6px;
+  font-size:13px;line-height:1.45;max-width:30ch}
+.outro-consent input{appearance:none;-webkit-appearance:none;flex:none;width:14px;height:14px;
+  margin-top:2px;background:#fff;border:0;border-radius:0;display:grid;place-items:center}
+.outro-consent input:checked::after{content:'';width:7px;height:4px;margin-top:-2px;
+  border:solid var(--red);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.outro-consent input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+.outro-fine{font-size:11px;line-height:1.5;max-width:44ch}
+.outro-send{align-self:flex-end;margin-top:auto;display:inline-flex;align-items:center;
+  justify-content:space-between;gap:36px;min-width:clamp(150px,13vw,200px);
+  background:transparent;color:#fff;border:1px solid rgba(255,255,255,.85);border-radius:100px;
+  padding:13px 26px;font:inherit;font-size:clamp(16px,1.5vw,20px);font-weight:500;cursor:pointer}
+/* site rule: buttons change colour on hover. The card is already red, so it inverts to white. */
+.outro-send:hover{background:#fff!important;border-color:#fff!important;color:var(--red)!important}
+.outro-send:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.outro-send svg{flex:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.outro-send:hover svg{transform:translateX(4px)}
+.outro-status{min-height:1.5em;font-size:13px;line-height:1.5;text-align:right}
+.outro-status a{color:#fff;text-decoration:underline}
+
+/* entrance: the word rises, the card wipes in from the left, then its content fades up */
+.outro-word{opacity:0;transform:translateY(7%);
   transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
-.outro-mark{--from:-14vw} .outro-copy{--from:14vw}
-.outro.in .outro-mark,.outro.in .outro-copy{opacity:1;transform:none}
-/* the CTA writes itself in, word by word, then the rule draws under it */
-.outro-cta{display:inline-block;position:relative;margin-top:11vh;
-  font-size:clamp(26px,5vw,66px);font-weight:400;letter-spacing:-.035em;
-  line-height:1.1;color:var(--ink);transition:color .3s ease}
-.outro-cta:hover{color:#d50d0b}
-.outro-cta .w{display:inline-block;opacity:0;transform:translateY(.5em);
-  transition:opacity .6s cubic-bezier(.19,1,.22,1),transform .7s cubic-bezier(.19,1,.22,1)}
-.outro.in .outro-cta .w{opacity:1;transform:none}
-.outro-cta .w:nth-child(1){transition-delay:.30s}
-.outro-cta .w:nth-child(2){transition-delay:.38s}
-.outro-cta .w:nth-child(3){transition-delay:.46s}
-.outro-cta .w:nth-child(4){transition-delay:.54s}
-.outro-cta .w:nth-child(5){transition-delay:.62s}
-.outro-cta .arrow{display:inline-block;margin-left:.35em;font-style:normal;
-  opacity:0;transform:translateX(-.3em);
-  transition:opacity .5s ease .78s,transform .6s cubic-bezier(.2,.8,.2,1) .78s}
-.outro.in .outro-cta .arrow{opacity:1;transform:none}
-.outro-cta .rule{position:absolute;left:0;bottom:-.12em;height:1px;width:100%;
-  background:currentColor;transform:scaleX(0);transform-origin:left;
-  transition:transform .9s cubic-bezier(.76,0,.24,1) .62s}
-.outro.in .outro-cta .rule{transform:scaleX(1)}
-.outro-cta:hover .arrow{transform:translateX(.25em)}
-.outro-cta:hover .rule{transform-origin:right;transform:scaleX(0);
-  transition:transform .45s cubic-bezier(.76,0,.24,1)}
-.outro-mail{margin-top:24px;font-size:12px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-soft);
-  opacity:0;transition:opacity .6s ease 1.05s}
-.outro.in .outro-mail{opacity:1}
+.outro-card{clip-path:inset(0 100% 0 0);
+  transition:clip-path 1s cubic-bezier(.76,0,.24,1) .3s}
+.outro-card>*{opacity:0;transition:opacity .6s ease .95s}
+.outro.in .outro-word{opacity:1;transform:none}
+.outro.in .outro-card{clip-path:inset(0 0 0 0)}
+.outro.in .outro-card>*{opacity:1}
 
 @media(max-width:991px){
-  .outro-row{flex-direction:column;align-items:flex-start;gap:16px}
-  .outro{padding:14vh 5vw 12vh}
-  .outro-cta{margin-top:8vh}
-  .outro-mark{font-size:clamp(38px,12vw,90px)}
-  .outro-copy{width:min(100%,30ch);align-self:flex-end;text-align:right;
-    font-size:clamp(13px,3.6vw,17px);line-height:1.4}
+  .outro{padding:12vh 5vw calc(10vh + env(safe-area-inset-bottom,0px))}
+  .outro-card{margin-left:0}
+  .outro-form{grid-template-columns:1fr}
+  .outro-status{text-align:left}
+  .outro-send{align-self:flex-start;margin-top:6px}
 }
 
 /* ============================================================
@@ -804,16 +832,34 @@ body:has(.pair:hover) .backdrop-copy{opacity:.35}
   
 
   <section class="outro" id="outro" aria-label="Contact">
-    <div class="outro-row">
-      <div class="outro-mark">APIA HU</div>
-      <p class="outro-copy">Sense before surface.<br>An industrial and product designer based in Madrid.</p>
+    <div class="outro-stage">
+      <svg class="outro-word" viewBox="0 0 1000 400" role="img" aria-label="Contact">
+        <text x="3.5" y="396.5" textLength="993" lengthAdjust="spacingAndGlyphs">CONTACT</text>
+      </svg>
+
+      <div class="outro-card">
+        <p class="outro-eyebrow">Reach me</p>
+        <form class="outro-form" id="outroForm">
+          <div class="outro-col">
+            <input type="text" name="first" placeholder="First Name" autocomplete="given-name" aria-label="First name" required>
+            <input type="text" name="last" placeholder="Last Name" autocomplete="family-name" aria-label="Last name" required>
+            <input type="email" name="email" placeholder="Email" autocomplete="email" aria-label="Email" required>
+            <label class="outro-consent">
+              <input type="checkbox" name="consent" required>
+              <span>I give Apia Hu permission to reply to me at this email address.</span>
+            </label>
+          </div>
+          <div class="outro-col">
+            <textarea name="message" placeholder="Type your message here" aria-label="Your message" required></textarea>
+            <p class="outro-fine">Sending opens your email app with this message ready to go. Nothing is stored on this site.</p>
+            <button class="outro-send" type="submit"><span>Send</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="outro-status" id="outroStatus" role="status"></p>
+          </div>
+        </form>
+      </div>
     </div>
-    <a class="outro-cta" href="mailto:apiadesigner@gmail.com?subject=Let%27s%20make%20design%20make%20sense&body=Hello%20Apia%2C%0A%0AWhat%20I%27m%20making%3A%0A%0AWho%20it%27s%20for%3A%0A%0AWhat%20matters%20most%3A%0A%0A">
-      <span class="w">Let's</span> <span class="w">make</span> <span class="w">design</span>
-      <span class="w">make</span> <span class="w">sense</span><i class="arrow">&rarr;</i>
-      <b class="rule"></b>
-    </a>
-    <p class="outro-mail">Opens a mail to apiadesigner@gmail.com</p>
   </section>
 
 </div>
@@ -830,6 +876,29 @@ body:has(.pair:hover) .backdrop-copy{opacity:.35}
   document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
   var os=document.getElementById('outro');
   if(os)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)os.classList.add('in')})},{threshold:.35}).observe(os);
+})();
+/* MENU BUTTON: flag when the black Contact section is behind it (top strip of the screen) */
+(function(){
+  var s=document.getElementById('outro');if(!s||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    document.body.classList.toggle('on-dark',e.isIntersecting)})},
+    {rootMargin:'0px 0px -88% 0px',threshold:0}).observe(s);
+})();
+
+/* CONTACT FORM: there is no server behind this site, so Send hands the
+   message to the visitor's own email app, addressed to the studio. */
+(function(){
+  var f=document.getElementById('outroForm'),st=document.getElementById('outroStatus');
+  if(!f)return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f),
+        name=(d.get('first')+' '+d.get('last')).replace(/\s+/g,' ').trim(),
+        body=d.get('message')+'\n\n— '+name+'\n'+d.get('email');
+    st.innerHTML='Opening your email app… if nothing opens, write to <a href="mailto:apiadesigner@gmail.com">apiadesigner@gmail.com</a>.';
+    window.location.href='mailto:apiadesigner@gmail.com?subject='+encodeURIComponent('Message from '+name)+
+      '&body='+encodeURIComponent(body);
+  });
 })();
 </script>
 
