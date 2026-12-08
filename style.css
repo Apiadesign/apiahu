@@ -1479,6 +1479,20 @@ body.project-page {
     .cursor-dot.is-hover .cursor-label {
         opacity: 1;
     }
+
+    /* over a section marked data-cursor="light" (the black ones) the dot
+       and the "Open" circle turn white so they stay visible */
+    .cursor-dot.is-light {
+        background: #fff;
+    }
+
+    .cursor-dot.is-light.is-hover {
+        background: rgba(255, 255, 255, 0.94);
+    }
+
+    .cursor-dot.is-light .cursor-label {
+        color: #111;
+    }
 }
 
 /*------------------------------------------------------------------

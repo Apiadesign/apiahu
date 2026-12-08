@@ -50,6 +50,7 @@
     document.addEventListener('mousemove', function (e) {
       pendingX = e.clientX;
       pendingY = e.clientY;
+      dot.classList.toggle('is-light', !!closest(e.target, '[data-cursor="light"]'));
       if (!raf) raf = requestAnimationFrame(flush);
     });
 

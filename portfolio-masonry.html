@@ -363,6 +363,95 @@ body{background:#fff}
   #brief .contact-form{order:3;margin-top:28px}
   #brief .brief-form{order:4;margin-top:36px !important}
 }
+
+/* ============================================================
+   START A BRIEF — a loud call-to-action band at the end of the page:
+   black, edge to edge, big title, numbered steps, solid red button.
+   (All the behaviour is unchanged; this only restyles it.)
+   ============================================================ */
+.main{padding-bottom:0 !important}
+#brief{--red:#d50d0b;background:#0c0c0c !important;color:#fff;border:0 !important;
+  margin:0 -6vw 0 -3vw !important;max-width:none !important;
+  padding:clamp(56px,8vw,120px) calc(6vw + 24px) clamp(64px,8vw,120px) calc(3vw + 24px) !important;
+  gap:clamp(36px,5vw,72px) clamp(40px,5vw,80px) !important}
+#brief ::selection{background:#fff;color:var(--red)}
+
+/* header: eyebrow, big title, one line of instruction */
+#brief .brief-head{grid-column:1 / -1;max-width:1100px}
+.brief-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:clamp(18px,2.4vw,32px);
+  font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#fff}
+.brief-eyebrow::before{content:'';width:38px;height:3px;background:var(--red)}
+.brief-title{margin:0;font-size:clamp(40px,6.4vw,100px) !important;font-weight:700 !important;
+  letter-spacing:-.045em;line-height:.98 !important;color:#fff !important}
+.brief-title,.brief-title span{text-wrap:balance}
+.brief-title span{display:block}
+.brief-title em{font-style:normal;color:var(--red)}
+.brief-sub{max-width:54ch;margin-top:clamp(18px,2.2vw,30px) !important;
+  font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:rgba(255,255,255,.72)}
+
+/* the live sentence: blanks invite a tap (dashed red, gently pulsing), answers turn red */
+#brief .brief-line{font-size:clamp(26px,3vw,44px) !important;line-height:1.18 !important;
+  letter-spacing:-.03em;font-weight:500 !important;color:#fff !important}
+#brief .slot.empty{color:rgba(255,255,255,.5);border-bottom:2px dashed var(--red);
+  animation:slotPulse 2.4s ease-in-out infinite}
+#brief .slot.filled{color:var(--red)}
+@keyframes slotPulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* the three questions, numbered, with pills you can't miss */
+#brief .contact-form{counter-reset:step}
+#brief .contact-form .field label{display:flex;align-items:baseline;gap:14px;margin-bottom:14px !important;
+  font-size:clamp(17px,1.45vw,21px) !important;font-weight:600;letter-spacing:-.01em;color:#fff !important}
+#brief .contact-form .field label::before{counter-increment:step;content:'0' counter(step);
+  font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+#brief .pills{gap:10px !important}
+#brief .pill{padding:12px 20px !important;font-size:15px !important;font-weight:500;
+  background:transparent !important;color:#fff;border:1px solid rgba(255,255,255,.38) !important;border-radius:100px}
+/* site rule: buttons change colour on hover. On black that is a white fill; red is kept for "selected". */
+#brief .pill:hover{background:#fff !important;border-color:#fff !important;color:#0c0c0c !important}
+#brief .pill.active,#brief .pill.active:hover{background:var(--red) !important;border-color:var(--red) !important;color:#fff !important}
+
+/* closest work + the big red button */
+#brief .brief-match h4{color:rgba(255,255,255,.62)}
+#brief .match-card i{color:rgba(255,255,255,.62)}
+#brief .match-card b{color:#fff}
+#brief .match-card .shot{border-color:rgba(255,255,255,.2)}
+#brief .brief-out{position:relative;min-height:68px}
+#brief .brief-go{align-items:center;gap:16px;padding:18px 32px;border-radius:100px;
+  background:var(--red);color:#fff;font-size:clamp(18px,1.6vw,22px) !important;font-weight:600;
+  transition:background .25s,color .25s,opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+#brief .brief-go:hover{opacity:1;background:#fff;color:var(--red)}
+#brief .brief-reset{color:rgba(255,255,255,.7);border-bottom-color:rgba(255,255,255,.3)}
+#brief .brief-reset:hover{background:none !important;color:#fff !important;border-color:#fff !important}
+.brief-hint{position:absolute;left:0;top:50%;transform:translateY(-50%);margin:0;
+  font-size:14px;color:rgba(255,255,255,.55);transition:opacity .3s}
+#brief .brief-go.on ~ .brief-hint{opacity:0;pointer-events:none}
+
+/* the form is now the quiet second option */
+#brief .brief-form{margin-top:clamp(28px,3vw,44px) !important}
+.brief-or{margin:0 0 4px !important;font-size:clamp(17px,1.45vw,21px);font-weight:600;letter-spacing:-.01em;color:#fff}
+#brief .cf-grid{flex:1;grid-template-rows:auto 1fr}
+#brief .cf-full{display:flex;flex-direction:column}
+#brief .cf-full textarea{flex:1}
+#brief .cf-field label{color:rgba(255,255,255,.75) !important}
+#brief .cf-field input,#brief .cf-field textarea{color:#fff !important;caret-color:#fff;
+  border-bottom-color:rgba(255,255,255,.35) !important}
+#brief .cf-field input:focus,#brief .cf-field textarea:focus{border-bottom-color:#fff !important}
+#brief .cf-field input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 1000px #0c0c0c inset}
+#brief .cf-submit{display:inline-flex;align-items:center;gap:22px;padding:12px 28px;border-radius:100px;
+  color:#fff;border:1px solid rgba(255,255,255,.7);font-size:17px !important;font-weight:500}
+#brief .cf-submit:hover{background:#fff !important;border-color:#fff !important;color:#0c0c0c !important;opacity:1}
+#brief .cf-note,#brief .cf-msg{color:rgba(255,255,255,.6)}
+#brief .cf-note a,#brief .cf-msg a{color:#fff;text-decoration:underline}
+
+/* mobile: the menu button sits over this black band, so it turns white there */
+body.on-dark:not(.nav-active) .menu-btn>span,
+body.on-dark:not(.nav-active) .menu-btn>span::before,
+body.on-dark:not(.nav-active) .menu-btn>span::after{background-color:#fff}
+@media (max-width:900px){
+  #brief .brief-head{margin-bottom:clamp(28px,6vw,44px)}
+  #brief .brief-hint{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){#brief .slot.empty{animation:none}}
 </style>
 </head>
 <body id="projects-page" class="homepage">
@@ -607,15 +696,20 @@ body{background:#fff}
       <a class="project-photos project-link" href="single-project.html" aria-label="Search Travel System"><div class="photo" style="background:#EFEDE8"><img src="images/home/search-travel-system-01.jpeg" alt="Search Travel System" loading="lazy" draggable="false"></div><div class="photo" style="background:#D9D7D0"><img src="images/home/search-travel-system-02.jpeg" alt="Search Travel System" loading="lazy" draggable="false"></div></a>
     </article>
 </section>
-<section class="contact" id="brief">
+<section class="contact" id="brief" data-cursor="light">
+<div class="brief-head">
+      <p class="brief-eyebrow">Start a brief</p>
+      <h2 class="brief-title">Got something to make?<span>Tell me in <em>three taps.</em></span></h2>
+      <p class="brief-sub">Pick one answer in each row. You'll see my closest work, and your brief is pre-written as an email to me.</p>
+    </div>
 <div class="brief-left">
-      <p class="brief-label">Start a brief — three taps</p>
       <h2 class="brief-line" id="briefLine">
         <span class="slot empty" data-slot="what">something</span>
         for <span class="slot empty" data-slot="who">someone</span>,
         where <span class="slot empty" data-slot="why">something</span> matters most.
       </h2>
       <div class="brief-form">
+<p class="brief-or">Or write to me directly</p>
 <form id="cfForm" novalidate>
       <div class="cf-grid">
         <div class="cf-field">
@@ -632,7 +726,7 @@ body{background:#fff}
         </div>
       </div>
       <div class="cf-out">
-        <button class="cf-submit" type="submit">submit</button>
+        <button class="cf-submit" type="submit"><span>Send</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <p class="cf-note">Apia reads this herself. Or just email <a href="mailto:apiadesigner@gmail.com">apiadesigner@gmail.com</a></p>
       </div>
       <p class="cf-msg" id="cfMsgOut" aria-live="polite"></p>
@@ -677,6 +771,7 @@ body{background:#fff}
       <div class="brief-out">
         <a class="brief-go" id="briefGo" href="mailto:apiadesigner@gmail.com">Take this to the brief <span>&rarr;</span></a>
         <button class="brief-reset" id="briefReset" type="button">start over</button>
+        <p class="brief-hint">Answer all three to continue</p>
       </div>
     </div>
   </section>
@@ -815,6 +910,15 @@ body{background:#fff}
     }
   }, { threshold: 0.25 });
   contactObserver.observe(contactSection);
+})();
+
+// Menu button: flag when the black brief band is behind it (top strip of the screen).
+(function () {
+  var s = document.getElementById('brief');
+  if (!s || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { document.body.classList.toggle('on-dark', e.isIntersecting); });
+  }, { rootMargin: '0px 0px -88% 0px', threshold: 0 }).observe(s);
 })();
 
 // Contact form: no backend on this static site, so submitting opens the visitor's
